@@ -11,10 +11,12 @@ import { LiveHermesAdapter } from './hermes/http-client.js';
 import { MockHermesAdapter } from './hermes/mock-adapter.js';
 import { CronSyncService } from './hermes/sync-service.js';
 import type { HermesAdapter } from './hermes/types.js';
+import { registerChatRoutes } from './routes/chat.js';
 import { registerCronRoutes } from './routes/crons.js';
 import { registerEventRoutes } from './routes/events.js';
 import { registerHealthRoutes } from './routes/health.js';
 import { registerJobdeskRoutes } from './routes/jobdesks.js';
+import { registerMcpRoutes } from './routes/mcp.js';
 import { registerReminderRoutes } from './routes/reminders.js';
 import { registerTodayRoutes } from './routes/today.js';
 import { ChatRepo } from './services/chat-repo.js';
@@ -141,6 +143,22 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     appAccessToken: opts.appAccessToken,
     reminders,
     eventBus,
+  });
+
+  registerChatRoutes(app, {
+    appAccessToken: opts.appAccessToken,
+    chatRepo,
+    adapter,
+  });
+
+  registerMcpRoutes(app, {
+    mcpInternalToken: opts.mcpInternalToken,
+    db,
+    jobdesks,
+    reminders,
+    cronCache,
+    eventBus,
+    timeZone,
   });
 
   if (opts.webDistDir && fs.existsSync(opts.webDistDir)) {
