@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-apk/
+.env
+*.db
+*.db-wal
+*.db-shm
+.superpowers/
+apps/web/android/app/build/
+apps/web/android/.gradle/
